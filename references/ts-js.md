@@ -10,7 +10,9 @@
 
 ## 接入 ts-lint
 
-`skills/ts-lint/SKILL.md` 通过 `../../README.md` 引用仓库根目录。只复制 Skill 子目录会丢失模板入口。
+先核对已发现的 `ts-lint`。全局入口也可能直接指向本机模板仓库。检查引用的 README、模板来源和所需配置，兼容时直接使用，不改 `.pi/settings.json`。路径失效或来源冲突时报告，不再安装同名副本。
+
+仅在项目与全局都缺失时按以下步骤接入。上游 `skills/ts-lint/SKILL.md` 通过 `../../README.md` 引用仓库根目录。只复制 Skill 子目录会丢失模板入口。
 
 1. 在独立缓存中保留同一提交的目录布局。除 Skill 目录外，取根目录的 `README.md`，按需取 `package.json`、`oxlint.config.ts`、`eslint.config.mjs`、`tsconfig.json`。把这些资源纳入更新差异和本地修改检查。引用或布局变化时重新核对。
 2. 审阅通过并获准接入后，在 Pi 项目的 `.pi/settings.json` 中将该提交下的 `skills/ts-lint` 目录路径合并到 `skills` 列表。更新只替换自己管理的旧路径。核对 Pi 能找到 Skill，且相对引用仍指向缓存中的模板。不要全局安装。
