@@ -6,11 +6,23 @@
 
 ## 加载指南
 
-Pi 已能识别 `/skill:skill-config` 时，直接使用。新机器上，在终端将指南安装到当前用户的 Pi 环境。
+Pi 已能识别 `/skill:skill-config` 时，直接使用。新机器上，在终端任选一种方式安装到当前用户的 Pi 环境。
+
+使用 HTTPS。
 
 ```bash
 pi install git:github.com/CGOSU/pi-skill-config
 ```
+
+已配置 GitHub SSH 访问时，也可以使用 SSH。
+
+```bash
+pi install git:git@github.com:CGOSU/pi-skill-config.git
+```
+
+**SSH 地址前的 `git:` 不能省。** Pi 1.8.0 会把裸地址 `git@github.com:CGOSU/pi-skill-config.git` 当作相对路径，报 `Path does not exist`。仓库的 Git 远程地址无需改动。
+
+如果 Pi 设置的 `packages` 中已登记裸地址，给原条目加上 `git:`，保留其他字段和筛选规则。用户级设置默认在 `~/.pi/agent/settings.json`，项目级设置在 `.pi/settings.json`。同一指南只登记一次。
 
 然后启动 Pi，或在已有会话中输入 `/reload`。如果已有本地仓库，也可以不安装，在目标项目中只为本次会话加载指南。
 
@@ -56,11 +68,12 @@ pi --skill "$HOME/code/skills/skill-config"
 
 ## 更新指南和处理清单变化
 
-Pi 负责它管理的包版本。收到更新提醒后，用 `pi list` 核对来源。按上面的安装命令登记的指南，可以在终端单独更新。
+收到更新提醒后，在终端用 `pi list` 核对来源，只执行与登记地址对应的更新命令。
 
-```bash
-pi update git:github.com/CGOSU/pi-skill-config
-```
+| 安装方式 | 更新命令 |
+| --- | --- |
+| HTTPS | `pi update git:github.com/CGOSU/pi-skill-config` |
+| SSH | `pi update git:git@github.com:CGOSU/pi-skill-config.git` |
 
 如果登记了其他地址，使用 `pi list` 显示的来源。用 `--skill` 加载的本地仓库需自行更新。更新后在 Pi 中执行 `/reload`，再查看差异。没有 Pi DevFlow 时，重新发送上面的全局或项目检查请求。
 
