@@ -27,7 +27,7 @@
 
 ## 最佳实践 Skill
 
-Go 最佳实践统一来自 [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang)。跟踪 `main`，采用**审阅后启用**。
+从[资源清单](catalog.json)的 `go-skills` 查找 Go 最佳实践，采用**审阅后启用**。
 
 1. 先查宿主已发现的 `golang-*`。已有兼容的全局包时直接使用它的索引和 Skill，不下载或登记项目副本。只有确认缺项时才查对应提交的 `README.md` 和 `skills/<名称>/SKILL.md`。核对 Go 版本、宿主要求和模块实际使用的库或框架。尚无具体任务时只检查已启用项。
 2. 按场景选择，例如审查代码风格用 `golang-code-style`，写测试用 `golang-testing`。其他场景查同一索引，无需在这里逐一登记。

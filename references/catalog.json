@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "resources": [
+    {
+      "id": "pi-agent-browser",
+      "kind": "extension",
+      "source": "git:github.com/CGOSU/pi-agent-browser.git"
+    },
+    {
+      "id": "pi-token-speed",
+      "kind": "extension",
+      "source": "git:github.com/CGOSU/pi-token-speed.git"
+    },
+    {
+      "id": "pi-fff",
+      "kind": "extension",
+      "source": "npm:@ff-labs/pi-fff"
+    },
+    {
+      "id": "sol-pi",
+      "kind": "extension",
+      "source": "git:github.com/NVlabs/SoL-Pi"
+    },
+    {
+      "id": "pi-graph",
+      "kind": "extension",
+      "source": "git:github.com/CGOSU/pi-graph.git"
+    },
+    {
+      "id": "pi-mcp-adapter",
+      "kind": "extension",
+      "source": "git:github.com/CGOSU/pi-mcp-adapter.git",
+      "names": ["mcp-scripting"]
+    },
+    {
+      "id": "pi-devflow",
+      "kind": "extension",
+      "source": "git:github.com/CGOSU/pi-devflow@dist",
+      "names": ["pi-init-role-routing"]
+    },
+    {
+      "id": "find-skills",
+      "kind": "skill",
+      "source": "git:github.com/vercel-labs/skills",
+      "names": ["find-skills"]
+    },
+    {
+      "id": "go-skills",
+      "kind": "skill",
+      "source": "git:github.com/samber/cc-skills-golang",
+      "language": "go",
+      "names": ["golang-*"]
+    },
+    {
+      "id": "ts-lint",
+      "kind": "skill",
+      "source": "git:github.com/CGOSU/ts-lint",
+      "language": "ts-js",
+      "names": ["ts-lint"]
+    },
+    {
+      "id": "rust-skills",
+      "kind": "skill",
+      "source": "git:github.com/actionbook/rust-skills",
+      "language": "rust",
+      "names": [
+        "rust-*", "coding-guidelines", "unsafe-checker", "domain-*",
+        "m01-*", "m02-*", "m03-*", "m04-*", "m05-*", "m06-*", "m07-*",
+        "m09-*", "m10-*", "m11-*", "m12-*", "m13-*", "m14-*", "m15-*",
+        "meta-cognition-parallel",
+        "core-actionbook", "core-agent-browser", "core-dynamic-skills", "core-fix-skill-docs"
+      ]
+    }
+  ]
+}

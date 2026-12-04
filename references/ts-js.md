@@ -1,6 +1,6 @@
 # TypeScript / JavaScript
 
-工具模板和配套 Skill 统一来自 [CGOSU/ts-lint](https://github.com/CGOSU/ts-lint)。跟踪 `main`，采用**审阅后启用**。用于搭建或调整代码质量、风格和类型检查。项目未选定工具时，参考模板的 Oxlint 质量规则、ESLint 风格规则和独立的类型检查。
+从[资源清单](catalog.json)的 `ts-lint` 查找工具模板和配套 Skill，采用**审阅后启用**。项目未选定工具时，参考模板的 Oxlint 质量规则、ESLint 风格规则和独立的类型检查。
 
 ## 判断适用范围
 

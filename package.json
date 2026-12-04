@@ -1,0 +1,7 @@
+{
+  "name": "pi-skill-config",
+  "private": true,
+  "pi": {
+    "skills": ["./SKILL.md"]
+  }
+}

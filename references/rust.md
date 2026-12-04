@@ -1,6 +1,6 @@
 # Rust 最佳实践
 
-来源为 [actionbook/rust-skills](https://github.com/actionbook/rust-skills)，入口是 `skills/rust-router/SKILL.md`。Pi 只使用 Skill。无需安装 Claude Code 插件、启用钩子或执行上游安装脚本。
+从[资源清单](catalog.json)的 `rust-skills` 查找来源，入口是 `skills/rust-router/SKILL.md`。Pi 只使用 Skill。无需安装 Claude Code 插件、启用钩子或执行上游安装脚本。
 
 ## 按 Cargo 成员选择
 
@@ -11,6 +11,6 @@
 
 ## 缺项与更新
 
-已安装且适用的直接使用，不下载或写入项目设置。只有确认缺项时才按[全局复用规则](global.md)和[接入流程](../SKILL.md#接入和更新-skill)取所需的 `skills/<名称>`。项目级来源跟踪 `main`，同批条目取自同一提交，审阅后启用。共享项由原安装方更新。
+已安装且适用的直接使用，不下载或写入项目设置。只有确认缺项时才按[全局复用规则](global.md)和[接入流程](../SKILL.md#接入和更新-skill)取所需的 `skills/<名称>`。同批条目取自同一提交，审阅后启用。共享项由原安装方更新。
 
 保留项目的工具链、edition、最低 Rust 版本、格式化配置及 lint 级别。不要为套用 Skill 的默认值改动清单。日常验证只选受影响的包和测试，不默认运行整个工作区。
