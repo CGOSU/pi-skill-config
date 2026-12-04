@@ -1,6 +1,6 @@
 # TypeScript / JavaScript
 
-从[资源清单](catalog.json)的 `ts-lint` 查找工具模板和配套 Skill，采用**审阅后启用**。项目未选定工具时，参考模板的 Oxlint 质量规则、ESLint 风格规则和独立的类型检查。
+执行 `配置项目` 时，选用[资源清单](catalog.json)的 `ts-lint` Skill。另行配置工程工具且项目未选定工具时，参考配套模板的 Oxlint 质量规则、ESLint 风格规则和独立的类型检查。
 
 ## 判断适用范围
 
@@ -10,12 +10,9 @@
 
 ## 接入 ts-lint
 
-先核对已发现的 `ts-lint`。全局入口也可能直接指向本机模板仓库。检查引用的 README、模板来源和所需配置，兼容时直接使用，不改 `.pi/settings.json`。路径失效或来源冲突时报告，不再安装同名副本。
+从远程核对版本和适配，优先更新项目已有安装。只有全局或共享入口时按[复用规则](global.md)处理，不把本机模板目录写入设置。
 
-仅在项目与全局都缺失时按以下步骤接入。上游 `skills/ts-lint/SKILL.md` 通过 `../../README.md` 引用仓库根目录。只复制 Skill 子目录会丢失模板入口。
-
-1. 在独立缓存中保留同一提交的目录布局。除 Skill 目录外，取根目录的 `README.md`，按需取 `package.json`、`oxlint.config.ts`、`eslint.config.mjs`、`tsconfig.json`。把这些资源纳入更新差异和本地修改检查。引用或布局变化时重新核对。
-2. 审阅通过并获准接入后，按[接入流程](../SKILL.md#接入和更新-skill)在项目 `packages` 中登记清单的远程 `source`，固定到已审阅提交，将 Skill 筛选为 `+skills/ts-lint/SKILL.md`。核对 Pi 能找到 Skill，且相对引用仍指向远程包检出目录中的模板。不要新增顶层 `skills` 路径或全局安装。
+需要项目级安装时，按[接入流程](../SKILL.md#接入和更新-skill)登记或更新同来源远程包，用 `skills/ts-lint/SKILL.md` 筛选并启用。核对 Pi 能发现该 Skill，且其 `../../README.md` 引用能访问同一提交的仓库根目录和模板。只复制 Skill 子目录会丢失模板入口。
 
 ## mise 任务
 
