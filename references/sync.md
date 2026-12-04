@@ -4,7 +4,7 @@ Pi 负责它管理的包版本。Pi DevFlow 比对本地指南和项目，Agent 
 
 ## 维护清单
 
-[catalog.json](catalog.json) 的 `version` 是格式版本。每项用稳定的 `id` 和 Pi 包来源 `source` 标识。修改地址或版本约束时保留 `id`。从清单删除的条目停止推荐，即使旧说明中仍有引用。
+[catalog.json](catalog.json) 的 `version` 是格式版本。每项用稳定的 `id` 和 Pi 远程包来源 `source` 标识。项目中新接入的扩展和 Skill 均通过 `.pi/settings.json` 的 `packages` 登记远程来源，不登记本地检出目录或缓存路径。修改地址或版本约束时保留 `id`。从清单删除的条目停止推荐，即使旧说明中仍有引用。
 
 - `kind` 为 `skill` 时，`names` 列出 Skill 名称或末尾带 `*` 的前缀。通配符用来查找候选项，不要求安装整套。`kind` 为 `extension` 时，`names` 可注明配套 Skill。
 - `language` 可选 `go`、`ts-js` 或 `rust`。框架或库专用资源还应指定 `dependency`，并在语言指南中说明适用版本。核对目标成员的实际依赖、版本和任务。
@@ -20,7 +20,7 @@ Pi 负责它管理的包版本。Pi DevFlow 比对本地指南和项目，Agent 
 
 ## 归属与移除条件
 
-仅在本流程实际安装并验证项目独享资源后，在所属成员的 `.pi/skill-config.installed.json` 合并记录。更新成功后替换对应记录。复用项不写入。文件格式为 `{"version":1,"installed":[]}`，数组中的每项含以下字符串字段。
+以下记录规则仅用于核对旧流程安装并验证过的项目独享本地副本。Pi 管理的远程包以 `packages` 为准，不写入此记录，也不按下文删除 Pi 的包缓存。旧记录位于所属成员的 `.pi/skill-config.installed.json`，文件格式为 `{"version":1,"installed":[]}`，数组中的每项含以下字符串字段。
 
 | 字段 | 取值 |
 | --- | --- |

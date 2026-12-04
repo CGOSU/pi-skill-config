@@ -24,11 +24,7 @@ pi install git:git@github.com:CGOSU/pi-skill-config.git
 
 如果 Pi 设置的 `packages` 中已登记裸地址，给原条目加上 `git:`，保留其他字段和筛选规则。用户级设置默认在 `~/.pi/agent/settings.json`，项目级设置在 `.pi/settings.json`。同一指南只登记一次。
 
-然后启动 Pi，或在已有会话中输入 `/reload`。如果已有本地仓库，也可以不安装，在目标项目中只为本次会话加载指南。
-
-```bash
-pi --skill "$HOME/code/skills/skill-config"
-```
+然后启动 Pi，或在已有会话中输入 `/reload`。只在当前项目登记时，在上述安装命令末尾加 `--local`，仍使用同一个远程来源。
 
 ## 新机器上配置全局资源
 
@@ -75,7 +71,7 @@ pi --skill "$HOME/code/skills/skill-config"
 | HTTPS | `pi update git:github.com/CGOSU/pi-skill-config` |
 | SSH | `pi update git:git@github.com:CGOSU/pi-skill-config.git` |
 
-如果登记了其他地址，使用 `pi list` 显示的来源。用 `--skill` 加载的本地仓库需自行更新。更新后在 Pi 中执行 `/reload`，再查看差异。没有 Pi DevFlow 时，重新发送上面的全局或项目检查请求。
+如果登记了其他地址，使用 `pi list` 显示的来源。更新后在 Pi 中执行 `/reload`，再查看差异。没有 Pi DevFlow 时，重新发送上面的全局或项目检查请求。
 
 - **新增或换源**先核对适用范围、版本和已有安装。安装、更新或启用扩展前取得相应授权。
 - **移出清单**只停止推荐。手动安装、全局或共享资源保留。只有本流程安装、项目独享且未修改的副本，才可在核实归属后申请卸载。
