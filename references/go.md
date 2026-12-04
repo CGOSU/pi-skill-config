@@ -27,9 +27,10 @@
 
 ## 最佳实践 Skill
 
-下列第三方地址是候选来源，均跟踪 `main`，采用**审阅后启用**。核对适用的 Go 版本和宿主依赖。不要因 Skill 推荐某个测试库或工具而更换项目依赖。
+Go 最佳实践统一来自 [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang)。跟踪 `main`，采用**审阅后启用**。
 
-| 使用场景 | Skill 目录 |
-| --- | --- |
-| 编写或审查 Go 代码 | [golang-code-style](https://github.com/samber/cc-skills-golang/tree/main/skills/golang-code-style) |
-| 编写或审查 Go 测试 | [golang-testing](https://github.com/samber/cc-skills-golang/tree/main/skills/golang-testing) |
+1. 从所选提交的 `README.md` 查找与当前任务相关的条目，核对 `skills/<名称>/SKILL.md` 的描述、Go 版本和宿主要求。尚无具体任务时只缓存索引、检查已启用项。库或框架专用条目仅适用于使用它的模块。
+2. 按场景选择，例如审查代码风格用 `golang-code-style`，写测试用 `golang-testing`。其他场景查同一索引，无需在这里逐一登记。
+3. 上游 Skill 之间可能互相引用。只补齐当前任务必需的关联项，使用同一提交并逐项审阅。缺少必要条目时说明限制，不整库启用，也不执行仓库安装命令。
+
+项目已选定的工具、格式化配置和增量测试要求继续生效。不要因 Skill 的建议而更换依赖、扩大修改范围或运行全量测试。
