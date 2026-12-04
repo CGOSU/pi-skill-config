@@ -16,7 +16,6 @@ description: 初始化或更新项目的 mise 任务和最佳实践 Skill，核�
 | `go.mod`，或 `go.work` 引用的模块 | [Go](references/go.md) |
 | 工作区或子项目中有 TS/JS 源码，并能从包清单或编译配置确认用途 | [TypeScript / JavaScript](references/ts-js.md) |
 | `Cargo.toml` 对应的 Rust 包或工作区成员 | [Rust](references/rust.md) |
-| 明确的界面设计或文稿任务 | [按语言和任务选择 Skill](references/global.md#按语言和任务选择-skill) |
 
 新增语言或框架时，在这里登记匹配依据，在对应条目中维护工具用途、适用版本、Skill 来源、使用场景和更新方式。来源可以是单个 Skill 目录，也可以是含多个 Skill 的仓库。工具仓库同时提供 Skill 时，仅接入条目明确指定的入口。
 

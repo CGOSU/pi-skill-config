@@ -34,7 +34,6 @@ Pi 自带 `builtin:llama.cpp`、`builtin:codemode`、`builtin:tool-search`、`bu
 | Skill | 来源与目录 | 使用条件 |
 | --- | --- | --- |
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) · `skills/find-skills` | 用户需要查找 Skill。搜索结果不自动加入清单。 |
-| `ask-matt` | [mattpocock/skills](https://github.com/mattpocock/skills) · `skills/engineering/ask-matt` | 选择工作流程，仅显式调用。 |
 
 ## 按语言和任务选择 Skill
 
@@ -43,11 +42,5 @@ Pi 自带 `builtin:llama.cpp`、`builtin:codemode`、`builtin:tool-search`、`bu
 | Go | [Go 指南](go.md) · `golang-*` | 仅限目标 Go 模块。具体库的 Skill 要匹配依赖和版本。 |
 | TypeScript / JavaScript | [TS/JS 指南](ts-js.md) · `ts-lint` | 工程质量配置。保留框架专用检查。 |
 | Rust | [Rust 指南](rust.md) · `rust-router` | 按目标 Cargo 成员及当前任务选用。 |
-| 界面布局 | [aladicf/better-web-ui](https://github.com/aladicf/better-web-ui) · `skills/arrange` | 调整布局、间距和视觉层次。 |
-| 界面设计与审查 | `~/.pi/agent/skills/impeccable` · [上游参考](https://github.com/pbakaus/impeccable) | 界面设计、审查或改进。 |
-| 落地页与作品集 | `~/.agents/skills/design-taste-frontend` · [上游参考](https://github.com/Leonxlnx/taste-skill) | 设计或改版。 |
-| 学术文稿 | `~/.agents/skills/paper-polish` · [上游参考](https://github.com/HKUSTDial/Supervisor-Skills) | 润色已有学术文本。 |
 
-界面与文稿类由任务触发。存在前端框架不等于需要所有设计 Skill。未登记某框架的专用来源时，不猜地址或自动安装。
-
-标为“上游参考”的三项可核对到相同的入口内容，但本机没有安装提交记录。仅复用已发现的版本，不据此自动下载或更新。路径是本机发现位置的示例。
+未登记某框架的专用来源时，不猜地址或自动安装。
