@@ -40,13 +40,11 @@ Pi 自带 `builtin:llama.cpp`、`builtin:codemode`、`builtin:tool-search`、`bu
 | --- | --- | --- |
 | Go | [Go 指南](go.md) · `golang-*` | 仅限目标 Go 模块。具体库的 Skill 要匹配依赖和版本。 |
 | TypeScript / JavaScript | [TS/JS 指南](ts-js.md) · `ts-lint` | 工程质量配置。保留框架专用检查。 |
-| Rust | [actionbook/rust-skills](https://github.com/actionbook/rust-skills) · `skills/<名称>` | 核对 `Cargo.toml` 和目标成员的源码，按下文选取。 |
+| Rust | [Rust 指南](rust.md) · `rust-router` | 按目标 Cargo 成员及当前任务选用。 |
 | 界面布局 | [aladicf/better-web-ui](https://github.com/aladicf/better-web-ui) · `skills/arrange` | 调整布局、间距和视觉层次。 |
 | 界面设计与审查 | `~/.pi/agent/skills/impeccable` · [上游参考](https://github.com/pbakaus/impeccable) | 界面设计、审查或改进。 |
 | 落地页与作品集 | `~/.agents/skills/design-taste-frontend` · [上游参考](https://github.com/Leonxlnx/taste-skill) | 设计或改版。 |
 | 学术文稿 | `~/.agents/skills/paper-polish` · [上游参考](https://github.com/HKUSTDial/Supervisor-Skills) | 润色已有学术文本。 |
-
-Rust 从 `rust-router` 选择相关的 `rust-*`、`coding-guidelines`、`unsafe-checker`、`m01-*` 至 `m15-*`、`domain-*` 或 `meta-cognition-parallel`。以该来源实际存在的条目为准。`domain-web`、`domain-cli` 等不能仅凭名称用于其他语言。该包的 `core-actionbook`、`core-agent-browser`、`core-dynamic-skills`、`core-fix-skill-docs` 仅显式调用。
 
 界面与文稿类由任务触发。存在前端框架不等于需要所有设计 Skill。未登记某框架的专用来源时，不猜地址或自动安装。
 
