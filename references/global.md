@@ -23,7 +23,9 @@
 | `git:github.com/NVlabs/SoL-Pi` | 上下文与工具调用优化 | — |
 | `git:github.com/CGOSU/pi-graph.git` | 代码符号和关系导航 | — |
 | `git:github.com/CGOSU/pi-mcp-adapter.git` | 接入 MCP 工具 | `mcp-scripting` |
-| `git:github.com/CGOSU/pi-init@dist` | 初始化项目和职责路由 | `pi-init-role-routing` |
+| `git:github.com/CGOSU/pi-devflow@dist` | 职责路由、任务工作流、会话交接和可选的项目初始化 | `pi-init-role-routing` |
+
+`CGOSU/pi-init` 是 `CGOSU/pi-devflow` 的旧仓库名。发现旧来源时先核对本机版本与能力，适用则直接复用。需要迁移时提示用户替换原来源并保留分支和筛选，不自动更改全局配置或重复安装。
 
 Pi 自带 `builtin:llama.cpp`、`builtin:codemode`、`builtin:tool-search`、`builtin:mcp`，无需下载。内置与第三方扩展提供同名能力时，核对实际生效的入口，不自动切换。
 
