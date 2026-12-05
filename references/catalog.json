@@ -39,12 +39,6 @@
       "names": ["pi-init-role-routing"]
     },
     {
-      "id": "find-skills",
-      "kind": "skill",
-      "source": "git:github.com/vercel-labs/skills",
-      "names": ["find-skills"]
-    },
-    {
       "id": "go-skills",
       "kind": "skill",
       "source": "git:github.com/samber/cc-skills-golang",

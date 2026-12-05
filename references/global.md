@@ -44,12 +44,6 @@
 
 Pi 自带 `builtin:llama.cpp`、`builtin:codemode`、`builtin:tool-search`、`builtin:mcp`，无需下载。内置与第三方扩展提供同名能力时，核对实际生效的入口，不自动切换。
 
-## 通用 Skill
-
-| 清单条目 | 包内目录 | 使用条件 |
-| --- | --- | --- |
-| `find-skills` | `skills/find-skills` | 用户需要查找 Skill。搜索结果不自动加入清单。 |
-
 ## 按语言和任务选择 Skill
 
 | 适用范围 | 来源与入口 | 选择依据 |
