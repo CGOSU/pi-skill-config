@@ -1,9 +1,12 @@
 # TypeScript / JavaScript
 
-执行 `配置项目` 时，选用[资源清单](catalog.json)的 `ts-lint` Skill。另行配置工程工具且项目未选定工具时，参考配套模板的 Oxlint 质量规则、ESLint 风格规则和独立的类型检查。
+默认 Skill（[ts-lint](catalog.json)）：`ts-lint`。
+
+另行配置工程工具且项目未选定工具时，参考配套模板的 Oxlint 质量规则、ESLint 风格规则和独立的类型检查。
 
 ## 判断适用范围
 
+- 示例：pnpm 工作区中 `apps/web` 使用 Vue，只核对该成员的脚本、Vue 检查和测试入口，不向其他成员套用。仅登记 `pi.skills` 而无 JS/TS 工程依据时不选用。
 - 按工作区成员核对源码、`package.json`、锁文件、编译配置和框架版本。保留现有包管理器、格式化器与规则例外。不要复制模板的锁文件、覆盖项目配置或把模板本身装成项目依赖。
 - 上游 Skill 面向 TypeScript。纯 JavaScript 项目仅参考适用的质量和风格规则，不默认启用 TS 专用规则、生成 `tsconfig.json` 或新增类型检查。已有 JS 类型检查则沿用。
 - 对 Vue、React 等项目，核实工具能解析实际文件类型，保留框架专用检查。该来源只管工程质量，不代替框架最佳实践 Skill 或测试运行器。

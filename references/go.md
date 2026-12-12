@@ -27,9 +27,9 @@
 
 ## 最佳实践 Skill
 
-执行 `配置项目` 时，从[资源清单](catalog.json)的 `go-skills` 选用 `golang-code-style` 和 `golang-testing`，无需先指定开发任务。
+默认 Skill（[go-skills](catalog.json)）：`golang-code-style`、`golang-testing`。
 
 1. 核对 Go 版本和模块直接依赖。按包的 `README.md` 索引选出与库或框架及其版本匹配的 Skill。其他专项 Skill 按任务需要选用。
-2. 先对照远程版本核查项目已有项。仅在全局或共享目录已提供兼容项时免装。需要安装或升级时按[接入流程](../SKILL.md#接入和更新-skill)安装或更新同来源的项目包，启用选中的 `skills/<名称>/SKILL.md`。同包条目取自同一提交，不因匹配 `golang-*` 就启用整套资源。
+2. 按[接入流程](../SKILL.md#接入和更新-skill)筛选 `skills/<名称>/SKILL.md`。同包条目取自同一提交，不因匹配 `golang-*` 就启用整套资源。
 
 项目已选定的工具、格式化配置和增量测试要求继续生效。不要因 Skill 的建议而更换依赖、扩大修改范围或运行全量测试。
