@@ -1,0 +1,8 @@
+[tasks.lint]
+run = 'node scripts/check.mjs'
+
+[tasks.test]
+run = 'node --test'
+
+[tasks.check]
+run = ['node scripts/check.mjs', 'node --test']

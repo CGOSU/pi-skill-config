@@ -92,6 +92,17 @@ pi install git:git@github.com:CGOSU/pi-skill-config.git
 
 ## 维护入口
 
+在源码根目录使用 Node.js 22.18+，无需为本仓库安装依赖。已信任 mise 配置时用 `mise run check`；增量示例：`mise run test -- --test-name-pattern='重复'`。也可直接执行：
+
+```sh
+node scripts/check.mjs
+node --test test/check.test.mjs
+```
+
+本地检查只读校验 v1 基本结构、重复项、通用扩展表、语言默认项和指南内的 Markdown 行内链接（不访问外部网址）。语言指南保留一行 `默认 Skill（[资源id](catalog.json)）：`，后接用反引号包裹、顿号分隔的名称和句号。维护脚本放在 `scripts/`，不用 `package.json` 注册脚本，以免将纯指南包识别为 JS 工程。
+
+完整来源规则以 DevFlow 为准。仅在已核实可信且备好依赖的源码检出上，显式运行 `node scripts/check.mjs --devflow <源码根目录>`（将占位符替换为实际路径）。这会执行该检出的解析和识别代码，检查本指南包及临时 Go、TS/JS、Rust 工程。默认检查不加载外部代码，并明确提示跳过此项。
+
 - [资源清单](references/catalog.json) 集中维护 Skill 和扩展的来源、语言和依赖匹配条件。
 - [Agent 配置指南](SKILL.md) 定义任务约定，并按需引用 [Go](references/go.md)、[TypeScript / JavaScript](references/ts-js.md) 和 [Rust](references/rust.md) 指南。
 - [全局复用规则](references/global.md) 和[同步与安装记录](references/sync.md) 说明如何核对已有资源、记录实际安装和处理删项。
