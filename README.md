@@ -14,9 +14,10 @@
 /skill:skill-config 配置项目
 ```
 
-在目标项目或子项目中使用。“配置本项目”和“配置项目并配置 mise”含义相同。Agent 会分别完成两项配置。
+在目标项目或子项目中使用。“配置本项目”和“配置项目并配置 mise”含义相同。Agent 会完成三项工作。
 
-- **mise 任务**按[任务约定](references/mise.md)补齐 `fmt`、`lint`、`fix`、`test`、`check`，保留已有工具、任务和增量测试规则。确认没有适用配置或文件任务时才新建 `mise.toml`。
+- **日常命令**按[任务约定](references/mise.md)默认只公开 `mise run dev` 和 `mise run build`。前者准备并启动联调，后者生成全部交付物。缺少对应场景时省略。准备、维护和检查任务隐藏，已有 CI 和脚本仍可按名调用。
+- **手填配置和 AI 检查**按[项目配置与协作](references/project.md)将本机必填项集中到一处，生产凭据单独管理。验证新入口后退役无用的重复项。把按改动范围格式化、检查、测试、修复和复验的要求写入项目协作指南。
 - **项目 Skill**按语言、框架和直接依赖选择。全局或共享目录已有兼容项时复用。即使不用安装 Skill，也会处理 mise。配置项目不安装扩展。
 
 两条指令都从清单指定的远程来源核对所选资源。缺失就安装，有兼容更新就原位升级，已是最新版就跳过。Agent 会核对实际版本并报告结果。版本锁定、来源冲突或不兼容时保留原件。
@@ -32,7 +33,7 @@
 | `/skill:skill-config 检查配置` | 只读查看当前项目和本地资源，不联网。检查用户环境可加「本机」。 |
 | `/skill:skill-config 更新配置 项目` | 只更新项目已启用的匹配资源。不补装、不重新启用、不改任务。 |
 | `/skill:skill-config 更新配置 本机` | 同上，仅处理用户级资源。省略更新范围时先确认。 |
-| `/skill:skill-config 仅配置 mise` | 只补项目任务，不装 Skill。 |
+| `/skill:skill-config 仅配置 mise` | 只整理任务及必要的任务脚本，不迁移业务配置、不改协作指南、不装 Skill。 |
 | `/skill:skill-config 仅配置 Skill` | 只配置项目 Skill，不改任务、不装扩展。 |
 
 例如，项目使用全局 `ts-lint` 时，更新项目不会改全局副本。固定版本归属不明时保留原值。结果会注明验证范围；「已登记」不等于「已启用」，待重载项请在 `/reload` 后复核。
@@ -62,7 +63,8 @@ pi install git:git@github.com:CGOSU/pi-skill-config.git
 ## 怎么确认配置生效
 
 - 配置本机时查看 `~/.pi/agent/settings.json` 的 `packages`。设置了 `PI_CODING_AGENT_DIR` 时，查看该目录下的 `settings.json`。
-- 配置项目时查看 Agent 报告的 mise 任务入口和剩余缺项。配置已受信任时可用 `mise tasks` 查看任务。项目 Skill 登记在目标成员的 `.pi/settings.json`。沿用同一来源升级或全部复用时，该文件可能没有变化，请看实际提交号或版本。
+- 配置项目时查看各环境的填写位置、必填字段名及验证结果。配置已受信任时用 `mise tasks` 查看日常命令，用 `mise tasks --hidden` 核对 `fmt`、`lint`、`fix`、`test`、`check:changed`、`check` 等适用任务。
+- 项目 Skill 登记在目标成员的 `.pi/settings.json`。沿用同一来源升级或全部复用时，该文件可能没有变化，请看实际提交号或版本。
 - 在终端用 `pi list` 查看登记的包，在 Pi 里用 `/reload` 加载变更。包缓存存在不代表已启用。只安装指南或启动 Pi 不会批量安装清单。
 
 ## 用 Pi DevFlow 检查变化
@@ -101,7 +103,7 @@ node --test test/check.test.mjs
 
 本地检查只读校验 v1 基本结构、重复项、通用扩展表、语言默认项和指南内的 Markdown 行内链接（不访问外部网址）。语言指南保留一行 `默认 Skill（[资源id](catalog.json)）：`，后接用反引号包裹、顿号分隔的名称和句号。维护脚本放在 `scripts/`，不用 `package.json` 注册脚本，以免将纯指南包识别为 JS 工程。
 
-完整来源规则以 DevFlow 为准。仅在已核实可信且备好依赖的源码检出上，显式运行 `node scripts/check.mjs --devflow <源码根目录>`（将占位符替换为实际路径）。这会执行该检出的解析和识别代码，检查本指南包及临时 Go、TS/JS、Rust 工程。默认检查不加载外部代码，并明确提示跳过此项。
+完整来源规则以 DevFlow 为准。仅在已核实可信且备好依赖的源码检出上，显式运行 `node scripts/check.mjs --devflow <源码根目录>`（将占位符替换为实际路径）。这会执行该检出的解析和识别代码，检查本指南包及临时 Go、TS/JS、Rust 工程，并核对 DevFlow 能否识别指南示例中的日常和隐藏任务。不会执行示例命令。默认检查不加载外部代码，并明确提示跳过此项。
 
 - [资源清单](references/catalog.json) 集中维护 Skill 和扩展的来源、语言和依赖匹配条件。
 - [Agent 配置指南](SKILL.md) 定义任务约定，并按需引用 [Go](references/go.md)、[TypeScript / JavaScript](references/ts-js.md) 和 [Rust](references/rust.md) 指南。

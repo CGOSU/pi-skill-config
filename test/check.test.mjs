@@ -46,6 +46,7 @@ for (const [file, from, to, error] of [
   ['references/go.md', '`golang-testing`', '`other`', /go.md.*go-skills.*other/],
   ['references/global.md', '`pi-fff`', '`missing`', /global.md.*missing/],
   ['README.md', '](SKILL.md)', '](gone.md)', /README.md.*gone.md/],
+  ['SKILL.md', '](references/project.md)', '](references/missing.md)', /SKILL.md.*missing.md/],
   ['README.md', '`默认 Skill（[资源id](catalog.json)）：`', '[资源id](catalog.json)', /README.md.*catalog.json/],
   ['references/rust.md', '#接入和更新-skill', '#gone', /rust.md.*#gone/],
 ]) {

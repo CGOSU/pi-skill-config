@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -85,10 +85,29 @@ function checkDocs(resources) {
   return defaults
 }
 
+async function checkMiseExample(findProjectTasks) {
+  const blocks = [...read('references/mise.md').matchAll(/^```toml\r?\n([\s\S]*?)^```/gm)]
+  assert.equal(blocks.length, 2, 'references/mise.md 需要根配置和独立任务两个 TOML 示例')
+  const cwd = mkdtempSync(join(tmpdir(), 'skill-config-mise-'))
+  try {
+    mkdirSync(join(cwd, 'scripts/mise'), { recursive: true })
+    writeFileSync(join(cwd, 'mise.toml'), blocks[0][1])
+    writeFileSync(join(cwd, 'scripts/mise/tasks.toml'), blocks[1][1])
+    const found = await findProjectTasks(cwd)
+    assert(found?.hidden, 'DevFlow 未识别 references/mise.md 示例的任务可见性')
+    assert.deepEqual(found.names.filter(name => !found.hidden.includes(name)).sort(), ['build', 'dev'], 'references/mise.md 日常任务不匹配')
+    assert.deepEqual(found.hidden.toSorted(), ['check', 'check:changed', 'fix', 'fmt', 'lint', 'test'], 'references/mise.md 隐藏检查任务不匹配')
+  } finally {
+    rmSync(cwd, { recursive: true, force: true })
+  }
+}
+
 async function checkDevflow(dir, text, defaults) {
   const load = file => import(pathToFileURL(resolve(dir, 'src', file)).href)
   const { parseCatalog, matchCatalog } = await load('skill-catalog.ts')
   const { detectSkillProject } = await load('skill-project.ts')
+  const { findProjectTasks } = await load('project-tasks.ts')
+  await checkMiseExample(findProjectTasks)
   const catalog = parseCatalog(text)
   const guide = await detectSkillProject(root)
   assert.deepEqual(guide.targets, [], '指南包不应识别为语言工程')
@@ -116,11 +135,11 @@ try {
   console.log(`本地清单与文档通过：${resources.size} 项资源，${defaults.size} 个语言入口`)
   if (args.length) {
     await checkDevflow(args[1], text, defaults)
-    console.log('DevFlow v1、指南包和三个语言项目匹配通过')
+    console.log('DevFlow v1、指南包、三个语言项目和 mise 任务示例匹配通过')
   } else {
     console.log('未执行 DevFlow 消费端检查（需显式指定 --devflow）')
   }
 } catch (error) {
-  console.error(`清单或契约检查失败 (references/catalog.json): ${error.message}`)
+  console.error(`清单或契约检查失败：${error.message}`)
   process.exitCode = 1
 }
