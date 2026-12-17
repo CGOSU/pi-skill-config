@@ -35,7 +35,6 @@
 | `pi-agent-browser` | 浏览器自动化 | — |
 | `pi-token-speed` | 显示模型生成速度 | — |
 | `pi-fff` | 文件与内容搜索 | — |
-| `sol-pi` | 上下文与工具调用优化 | — |
 | `pi-graph` | 代码符号和关系导航 | — |
 | `pi-mcp-adapter` | 接入 MCP 工具 | `mcp-scripting` |
 | `pi-devflow` | 职责路由、任务工作流、会话交接和可选的项目初始化 | `pi-init-role-routing` |

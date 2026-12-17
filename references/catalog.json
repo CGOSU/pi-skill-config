@@ -17,11 +17,6 @@
       "source": "npm:@ff-labs/pi-fff"
     },
     {
-      "id": "sol-pi",
-      "kind": "extension",
-      "source": "git:github.com/NVlabs/SoL-Pi"
-    },
-    {
       "id": "pi-graph",
       "kind": "extension",
       "source": "git:github.com/CGOSU/pi-graph.git"
